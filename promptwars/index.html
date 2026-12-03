@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerOS — From Career Confusion to Career Clarity</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="data.js"></script>
+  <script defer src="ai-engine.js"></script>
+  <script defer src="components.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="os-shell">
+    <!-- Left OS Dock -->
+    <aside class="os-sidebar" id="osSidebar" aria-label="CareerOS Navigation">
+      <div class="brand-lockup">
+        <div class="brand-logo" aria-hidden="true">C</div>
+        <div>
+          <div class="brand-title">CareerOS</div>
+          <div class="brand-sub">Clarity Operating System</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-section-label">Operating Modules</div>
+        <nav class="nav-list" id="navList">
+          <button class="nav-item active" data-route="hub">
+            <span class="nav-icon">◈</span>
+            <span>Clarity Hub</span>
+          </button>
+          <button class="nav-item" data-route="discover">
+            <span class="nav-icon">🧭</span>
+            <span>Discover</span>
+            <span class="nav-badge" id="badgeDiscover">Fit</span>
+          </button>
+          <button class="nav-item" data-route="learn">
+            <span class="nav-icon">📚</span>
+            <span>Learn</span>
+            <span class="nav-badge" id="badgeLearn">0</span>
+          </button>
+          <button class="nav-item" data-route="upskill">
+            <span class="nav-icon">⚡</span>
+            <span>Upskill</span>
+            <span class="nav-badge" id="badgeUpskill">Labs</span>
+          </button>
+          <button class="nav-item" data-route="showcase">
+            <span class="nav-icon">🚀</span>
+            <span>Showcase</span>
+            <span class="nav-badge" id="badgeShowcase">0</span>
+          </button>
+          <button class="nav-item" data-route="opportunities">
+            <span class="nav-icon">🎯</span>
+            <span>Opportunities</span>
+            <span class="nav-badge" id="badgeOpps">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-northstar" id="sidebarNorthStar"></div>
+
+      <div class="sidebar-footer">
+        <div class="student-chip" id="sidebarStudentChip"></div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" style="flex:1;" id="btnSwitchPersona">Switch Profile</button>
+          <button class="btn btn-sm" id="btnSettings" title="AI & Data Settings">⚙</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="os-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+          <div class="page-crumb">
+            <div class="page-crumb-title" id="topbarTitle">Clarity Hub</div>
+            <div class="page-crumb-sub" id="topbarSub">Your unified command center from confusion to offer readiness</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="clarity-pill" id="topbarClarityPill" title="Composite Career Clarity Score">
+            <span>Clarity:</span>
+            <span class="mono" id="topbarClarityScore">--</span>
+          </div>
+          <div class="xp-pill" id="topbarXpPill" title="Learning XP & Streak">
+            <span>★</span>
+            <span id="topbarXpValue">0 XP</span>
+          </div>
+          <button class="btn btn-sm" id="btnThemeToggle" title="Toggle Dark/Light Theme">🌙</button>
+          <button class="btn btn-primary btn-sm" id="btnOpenCopilot">
+            <span>✦ AI Copilot</span>
+            <span class="mono" style="opacity:0.75;font-size:11px;">Ctrl+K</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace-content" id="workspaceRoot"></main>
+    </div>
+  </div>
+
+  <!-- Slide-over AI Copilot -->
+  <div class="drawer-backdrop" id="copilotBackdrop"></div>
+  <aside class="copilot-drawer" id="copilotDrawer" aria-label="CareerOS AI Copilot">
+    <div class="drawer-header">
+      <div>
+        <div style="font-weight:750; font-size:15px;">✦ CareerOS AI Copilot</div>
+        <div style="font-size:11.5px; color:var(--ink-soft);" id="copilotModeLabel">CareerOS Local Engine • Context-Aware</div>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="btn btn-sm btn-ghost" id="btnCopilotSettings" title="Configure Live Gemini / OpenAI Key">API Key</button>
+        <button class="btn btn-sm" id="btnCloseCopilot" aria-label="Close Copilot">✕</button>
+      </div>
+    </div>
+
+    <div class="copilot-messages" id="copilotMessages"></div>
+
+    <div class="copilot-chips">
+      <button class="chip-btn" data-copilot-prompt="Why am I confused and which role fits me best?">🧭 Clarify my fit</button>
+      <button class="chip-btn" data-copilot-prompt="Build my personalized 30-day learning and upskill plan">📅 30-day plan</button>
+      <button class="chip-btn" data-copilot-prompt="Critique my portfolio and showcase projects">🚀 Critique showcase</button>
+      <button class="chip-btn" data-copilot-prompt="Find my best internship and opportunity matches">🎯 Best matches</button>
+      <button class="chip-btn" data-copilot-prompt="Prep me for a mock interview in my North Star role">🎤 Interview prep</button>
+    </div>
+
+    <form class="copilot-input-bar" id="copilotForm">
+      <input
+        class="input"
+        id="copilotInput"
+        type="text"
+        placeholder="Ask anything about roles, skills, projects, or jobs..."
+        autocomplete="off"
+      />
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+  </aside>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="modalPanel"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+</body>
+</html>
